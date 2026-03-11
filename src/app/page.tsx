@@ -5,11 +5,11 @@ import { calculateCGPA, getTotalCredits } from "@/lib/gpa-utils";
 import { SemesterCard } from "@/components/SemesterCard";
 import { GoalSetter } from "@/components/GoalSetter";
 import { Button } from "@/components/ui/button";
-import { Plus, GraduationCap, BarChart3, BookOpen, Layers } from "lucide-react";
+import { Plus, GraduationCap, BarChart3, BookOpen, Layers, Zap } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export default function Home() {
-  const { data, addSemester, removeSemester, addCourse, removeCourse, isLoaded } = useAcademicData();
+  const { data, addSemester, loadECETemplate, removeSemester, addCourse, removeCourse, isLoaded } = useAcademicData();
 
   if (!isLoaded) {
     return (
@@ -42,10 +42,14 @@ export default function Home() {
             <h1 className="text-2xl font-bold font-headline tracking-tight text-primary">GradeFlow</h1>
           </div>
           <div className="flex items-center gap-4">
-            <div className="hidden sm:flex items-center gap-1.5 text-sm font-medium text-slate-500">
-              <Layers className="h-4 w-4" />
-              <span>{data.semesters.length} Semesters</span>
-            </div>
+            <Button 
+              variant="outline" 
+              onClick={loadECETemplate}
+              className="hidden md:flex gap-2 border-accent/20 text-accent-foreground hover:bg-accent/5"
+            >
+              <Zap className="h-4 w-4 text-accent" />
+              ECE 1st Sem Template
+            </Button>
             <Button onClick={addSemester} className="shadow-lg shadow-primary/10">
               <Plus className="h-4 w-4 mr-2" />
               New Semester
@@ -67,15 +71,16 @@ export default function Home() {
                   <span className="text-xs font-bold text-slate-400 uppercase tracking-widest">Calculated</span>
                 </div>
                 <div className="space-y-1">
-                  <p className="text-sm font-medium text-slate-500">Cumulative GPA</p>
+                  <p className="text-sm font-medium text-slate-500">Cumulative GPA / CGPA</p>
                   <h2 className="text-4xl font-bold font-headline text-slate-900">{cgpa.toFixed(2)}</h2>
                 </div>
                 <div className="mt-4 h-1 w-full bg-slate-100 rounded-full overflow-hidden">
                   <div 
                     className="h-full bg-accent transition-all duration-1000 ease-out" 
-                    style={{ width: `${(cgpa / 4) * 100}%` }}
+                    style={{ width: `${(cgpa / 10) * 100}%` }}
                   />
                 </div>
+                <p className="mt-2 text-xs text-slate-400 font-medium">Progress relative to 10.0 scale</p>
               </div>
 
               <div className="glass-card rounded-2xl p-6 border-slate-200">
@@ -95,7 +100,18 @@ export default function Home() {
             <div className="space-y-6">
               <div className="flex items-center justify-between">
                 <h3 className="text-xl font-bold font-headline text-slate-800">Your Academic History</h3>
-                <p className="text-sm text-slate-500">Manage your courses by semester</p>
+                <div className="flex gap-2">
+                  <Button 
+                    variant="ghost" 
+                    size="sm" 
+                    onClick={loadECETemplate}
+                    className="md:hidden flex gap-2 text-primary"
+                  >
+                    <Zap className="h-3.5 w-3.5" />
+                    Load ECE Template
+                  </Button>
+                  <p className="hidden sm:block text-sm text-slate-500">Manage your courses by semester</p>
+                </div>
               </div>
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

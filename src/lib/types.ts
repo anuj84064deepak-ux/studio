@@ -2,7 +2,8 @@ export interface Course {
   id: string;
   name: string;
   creditHours: number;
-  grade: string;
+  grade: string; // Can be a letter (A+) or a number string (10, 9, etc.)
+  marks?: number; // Optional marks for mark-to-grade-point conversion
 }
 
 export interface Semester {
@@ -29,4 +30,28 @@ export const DEFAULT_GRADING_SCALE: Record<string, number> = {
   'D+': 1.3,
   'D': 1.0,
   'F': 0.0,
+  // 10-point scale support
+  '10': 10.0,
+  '9': 9.0,
+  '8': 8.0,
+  '7': 7.0,
+  '6': 6.0,
+  '5': 5.0,
+  '4': 4.0,
+  '3': 3.0,
+  '2': 2.0,
+  '1': 1.0,
+  '0': 0.0,
 };
+
+export const ECE_1ST_SEM_TEMPLATE = [
+  { name: 'Engineering Maths B', credits: 4, maxMarks: 100 },
+  { name: 'Engineering Physics', credits: 4, maxMarks: 100 },
+  { name: 'IECE', credits: 3, maxMarks: 100 },
+  { name: 'IIT', credits: 3, maxMarks: 100 },
+  { name: 'English for Communication', credits: 3, maxMarks: 100 },
+  { name: 'Engineering Graphics', credits: 3, maxMarks: 50 },
+  { name: 'Engineering Physics Lab', credits: 1, maxMarks: 50 },
+  { name: 'HVE', credits: 1, maxMarks: 50 },
+  { name: 'NSS', credits: 1, maxMarks: 50 },
+];

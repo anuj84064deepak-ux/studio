@@ -1,7 +1,8 @@
 "use client"
 
 import { useState, useEffect } from 'react';
-import { AcademicData, Semester, Course, DEFAULT_GRADING_SCALE } from '@/lib/types';
+import { AcademicData, Semester, Course, DEFAULT_GRADING_SCALE, ECE_1ST_SEM_TEMPLATE } from '@/lib/types';
+import { gradePoint100, gradePoint50 } from '@/lib/gpa-utils';
 
 const STORAGE_KEY = 'gradeflow_academic_data';
 
@@ -37,6 +38,24 @@ export function useAcademicData() {
     setData(prev => ({
       ...prev,
       semesters: [...prev.semesters, { id: newId, name: `Semester ${newId}`, courses: [] }]
+    }));
+  };
+
+  const loadECETemplate = () => {
+    const eceSemester: Semester = {
+      id: Math.random().toString(36).substr(2, 9),
+      name: 'ECE 1st Semester',
+      courses: ECE_1ST_SEM_TEMPLATE.map(t => ({
+        id: Math.random().toString(36).substr(2, 9),
+        name: t.name,
+        creditHours: t.credits,
+        grade: '10', // Default to 10 points
+      }))
+    };
+
+    setData(prev => ({
+      ...prev,
+      semesters: [eceSemester, ...prev.semesters]
     }));
   };
 
@@ -78,6 +97,7 @@ export function useAcademicData() {
   return {
     data,
     addSemester,
+    loadECETemplate,
     removeSemester,
     addCourse,
     removeCourse,
