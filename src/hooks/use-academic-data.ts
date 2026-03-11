@@ -1,16 +1,13 @@
 "use client"
 
 import { useState, useEffect } from 'react';
-import { AcademicData, Semester, Course, DEFAULT_GRADING_SCALE, ECE_1ST_SEM_TEMPLATE } from '@/lib/types';
-import { gradePoint100, gradePoint50 } from '@/lib/gpa-utils';
+import { AcademicData, Semester, Course, DEFAULT_GRADING_SCALE } from '@/lib/types';
 
 const STORAGE_KEY = 'gradeflow_academic_data';
 
 export function useAcademicData() {
   const [data, setData] = useState<AcademicData>({
-    semesters: [
-      { id: '1', name: 'Semester 1', courses: [] }
-    ],
+    semesters: [],
     gradingScale: DEFAULT_GRADING_SCALE
   });
   const [isLoaded, setIsLoaded] = useState(false);
@@ -19,7 +16,8 @@ export function useAcademicData() {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
       try {
-        setData(JSON.parse(saved));
+        const parsed = JSON.parse(saved);
+        setData(parsed);
       } catch (e) {
         console.error("Failed to parse academic data", e);
       }
@@ -41,21 +39,15 @@ export function useAcademicData() {
     }));
   };
 
-  const loadECETemplate = () => {
-    const eceSemester: Semester = {
+  const addSemesterDirect = (semester: Omit<Semester, 'id'>) => {
+    const newSemester = {
+      ...semester,
       id: Math.random().toString(36).substr(2, 9),
-      name: 'ECE 1st Semester',
-      courses: ECE_1ST_SEM_TEMPLATE.map(t => ({
-        id: Math.random().toString(36).substr(2, 9),
-        name: t.name,
-        creditHours: t.credits,
-        grade: '10', // Default to 10 points
-      }))
+      courses: semester.courses.map(c => ({ ...c, id: Math.random().toString(36).substr(2, 9) }))
     };
-
     setData(prev => ({
       ...prev,
-      semesters: [eceSemester, ...prev.semesters]
+      semesters: [newSemester, ...prev.semesters]
     }));
   };
 
@@ -97,7 +89,7 @@ export function useAcademicData() {
   return {
     data,
     addSemester,
-    loadECETemplate,
+    addSemesterDirect,
     removeSemester,
     addCourse,
     removeCourse,
