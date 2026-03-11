@@ -1,5 +1,8 @@
 import { Course, Semester, DEFAULT_GRADING_SCALE } from './types';
 
+/**
+ * Logic for subjects out of 100 as per ECE First Sem Java implementation
+ */
 export function gradePoint100(marks: number): number {
   if (marks >= 91 && marks <= 100) return 10;
   else if (marks >= 81 && marks <= 90) return 9;
@@ -14,6 +17,9 @@ export function gradePoint100(marks: number): number {
   else return 0;
 }
 
+/**
+ * Logic for subjects out of 50 as per ECE First Sem Java implementation
+ */
 export function gradePoint50(marks: number): number {
   if (marks >= 46 && marks <= 50) return 10;
   else if (marks >= 41 && marks <= 45) return 9;
@@ -35,10 +41,10 @@ export function calculateSemesterGPA(courses: Course[], gradingScale = DEFAULT_G
   let totalCreditHours = 0;
 
   courses.forEach(course => {
-    // If the grade is numeric string (like '10'), it directly uses that value if scale is configured.
-    // The current logic supports both letter grades and numeric point strings.
-    const points = gradingScale[course.grade.toUpperCase()] ?? 0;
-    totalGradePoints += points * course.creditHours;
+    // The grade is stored as a string (e.g., '10'). 
+    // We look up the point value in the scale.
+    const pointValue = gradingScale[course.grade.toUpperCase()] ?? 0;
+    totalGradePoints += pointValue * course.creditHours;
     totalCreditHours += course.creditHours;
   });
 

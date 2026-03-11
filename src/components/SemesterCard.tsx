@@ -44,6 +44,7 @@ export function SemesterCard({ semester, onAddCourse, onDeleteCourse, onDeleteSe
     const max = parseInt(marksInput.maxMarks);
     let point = 0;
     
+    // Apply exact Java logic
     if (max === 100) point = gradePoint100(marks);
     else if (max === 50) point = gradePoint50(marks);
     else point = Math.round((marks / max) * 10);
@@ -174,7 +175,7 @@ export function SemesterCard({ semester, onAddCourse, onDeleteCourse, onDeleteSe
                   </TabsContent>
                   <TabsContent value="grade" className="pt-4 space-y-4">
                     <div className="grid gap-2">
-                      <Label htmlFor="grade">Select Grade Point (1-10)</Label>
+                      <Label htmlFor="grade">Select Grade Point (0-10)</Label>
                       <Select 
                         value={newCourse.grade}
                         onValueChange={(v) => setNewCourse(prev => ({ ...prev, grade: v }))}
