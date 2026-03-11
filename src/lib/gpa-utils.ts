@@ -41,9 +41,8 @@ export function calculateSemesterGPA(courses: Course[], gradingScale = DEFAULT_G
   let totalCreditHours = 0;
 
   courses.forEach(course => {
-    // The grade is stored as a string (e.g., '10'). 
-    // We look up the point value in the scale.
-    const pointValue = gradingScale[course.grade.toUpperCase()] ?? 0;
+    // We prioritize numeric points stored in the grade field
+    const pointValue = parseFloat(course.grade) || (gradingScale[course.grade.toUpperCase()] ?? 0);
     totalGradePoints += pointValue * course.creditHours;
     totalCreditHours += course.creditHours;
   });
