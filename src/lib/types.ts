@@ -3,7 +3,8 @@ export interface Course {
   name: string;
   creditHours: number;
   grade: string; // Can be a letter (A+) or a number string (10, 9, etc.)
-  marks?: number; // Optional marks for mark-to-grade-point conversion
+  marks?: number; // Raw marks obtained
+  maxMarks?: number; // Max possible marks (usually 100 or 50)
 }
 
 export interface Semester {
@@ -30,7 +31,7 @@ export const DEFAULT_GRADING_SCALE: Record<string, number> = {
   'D+': 1.3,
   'D': 1.0,
   'F': 0.0,
-  // 10-point scale support
+  // 10-point scale support for ECE logic
   '10': 10.0,
   '9': 9.0,
   '8': 8.0,
@@ -44,6 +45,7 @@ export const DEFAULT_GRADING_SCALE: Record<string, number> = {
   '0': 0.0,
 };
 
+// Subjects exactly as per the Java code provided
 export const ECE_1ST_SEM_TEMPLATE = [
   { name: 'Engineering Maths B', credits: 4, maxMarks: 100 },
   { name: 'Engineering Physics', credits: 4, maxMarks: 100 },
