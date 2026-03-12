@@ -41,8 +41,14 @@ export function calculateSemesterGPA(courses: Course[], gradingScale = DEFAULT_G
   let totalCreditHours = 0;
 
   courses.forEach(course => {
-    // We prioritize numeric points stored in the grade field
-    const pointValue = parseFloat(course.grade) || (gradingScale[course.grade.toUpperCase()] ?? 0);
+    // Priority: Raw marks conversion > stored grade point > letter scale mapping
+    let pointValue = 0;
+    if (course.marks !== undefined && course.maxMarks !== undefined) {
+      pointValue = course.maxMarks === 100 ? gradePoint100(course.marks) : gradePoint50(course.marks);
+    } else {
+      pointValue = parseFloat(course.grade) || (gradingScale[course.grade.toUpperCase()] ?? 0);
+    }
+    
     totalGradePoints += pointValue * course.creditHours;
     totalCreditHours += course.creditHours;
   });

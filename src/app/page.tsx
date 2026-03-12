@@ -7,12 +7,19 @@ import { GoalSetter } from "@/components/GoalSetter";
 import { Button } from "@/components/ui/button";
 import { Plus, GraduationCap, BarChart3, BookOpen, Zap, Sparkles } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { ECEWizard } from "@/components/ECEWizard";
 
 export default function Home() {
   const { data, addSemester, addSemesterDirect, removeSemester, addCourse, removeCourse, isLoaded } = useAcademicData();
   const [showWizard, setShowWizard] = useState(false);
+
+  // Auto-launch wizard if no data is found after loading
+  useEffect(() => {
+    if (isLoaded && data.semesters.length === 0) {
+      setShowWizard(true);
+    }
+  }, [isLoaded, data.semesters.length]);
 
   if (!isLoaded) {
     return (
@@ -97,7 +104,7 @@ export default function Home() {
             <div className="space-y-2">
               <h2 className="text-3xl font-bold text-slate-900">Welcome to GradeFlow</h2>
               <p className="text-slate-500 max-w-md mx-auto">
-                Calculate your CGPA step-by-step or manage your entire academic history in one place.
+                The most accurate CGPA calculator for ECE students, strictly following your academic guidelines.
               </p>
             </div>
             <div className="flex gap-4">

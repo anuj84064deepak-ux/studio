@@ -54,7 +54,7 @@ export function ECEWizard({ onComplete, onCancel }: ECEWizardProps) {
           <div className="mx-auto bg-white/20 p-3 rounded-full w-fit mb-4">
             <CheckCircle2 className="h-10 w-10 text-white" />
           </div>
-          <CardTitle className="text-2xl font-bold">Congratulations {name}!</CardTitle>
+          <CardTitle className="text-2xl font-bold text-white">Congratulations {name}!</CardTitle>
           <CardDescription className="text-primary-foreground/80 text-lg">
             Your First Semester Results are in
           </CardDescription>
